@@ -21,4 +21,4 @@ irm https://raw.githubusercontent.com/mydev-studio/.github/main/install.ps1 | ie
 curl -fsSL https://raw.githubusercontent.com/mydev-studio/.github/main/install.sh | bash
 ```
 
-See [profile/README.md](profile/README.md) for full documentation, selective stage installation (`--only`), and architecture overview.
+See [profile/README.md](profile/README.md) for full documentation, selective stage installation (`--only`), optional companion plugins (`--with mybiz,figcraft` / `-With "all"`), and architecture overview.

@@ -23,22 +23,25 @@ Every plugin persists structured Markdown artifacts inside your project's `docs/
 
 ---
 
-## One-Liner Combined Installer (All 6 Plugins)
+## One-Liner Combined Installer (All 6 Plugins + Optional Companions)
 
-Install or update all 6 `mydev-*` plugins at once (**Global** or **Project-Scoped**, interactive or selective).
+Install or update all 6 `mydev-*` plugins at once (**Global** or **Project-Scoped**), with optional opt-in installation of companion plugins **[`mybiz-research`](https://github.com/mybiz-studio/mybiz-research)** and **[`figcraft-studio`](https://github.com/donihadimas/figcraft-studio)**.
 
 ### Windows (PowerShell)
 ```powershell
 irm https://raw.githubusercontent.com/mydev-studio/.github/main/install.ps1 | iex
 ```
 
-**Non-interactive / selective examples (PowerShell):**
+**Non-interactive / selective / companion examples (PowerShell):**
 ```powershell
-# Install all 6 plugins globally without prompts
+# Install all 6 MyDev plugins globally without prompts
 & ([scriptblock]::Create((irm https://raw.githubusercontent.com/mydev-studio/.github/main/install.ps1))) -Scope global -NonInteractive
 
-# Install only selected stages into current project
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/mydev-studio/.github/main/install.ps1))) -Scope project -Only "plan,design,build"
+# Install all 6 MyDev plugins + both companions (mybiz-research & figcraft-studio)
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/mydev-studio/.github/main/install.ps1))) -Scope global -With "all" -NonInteractive
+
+# Install selected stages + figcraft-studio only into current project
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/mydev-studio/.github/main/install.ps1))) -Scope project -Only "plan,design,build" -With "figcraft"
 ```
 
 ### macOS / Linux / WSL / Git Bash
@@ -46,13 +49,16 @@ irm https://raw.githubusercontent.com/mydev-studio/.github/main/install.ps1 | ie
 curl -fsSL https://raw.githubusercontent.com/mydev-studio/.github/main/install.sh | bash
 ```
 
-**Non-interactive / selective examples (Bash):**
+**Non-interactive / selective / companion examples (Bash):**
 ```bash
-# Install all 6 plugins globally without prompts
+# Install all 6 MyDev plugins globally without prompts
 curl -fsSL https://raw.githubusercontent.com/mydev-studio/.github/main/install.sh | bash -s -- global --non-interactive
 
-# Install only selected stages into current project
-curl -fsSL https://raw.githubusercontent.com/mydev-studio/.github/main/install.sh | bash -s -- project --only plan,design,build
+# Install all 6 MyDev plugins + both companions (mybiz-research & figcraft-studio)
+curl -fsSL https://raw.githubusercontent.com/mydev-studio/.github/main/install.sh | bash -s -- global --with all --non-interactive
+
+# Install selected stages + mybiz-research only into current project
+curl -fsSL https://raw.githubusercontent.com/mydev-studio/.github/main/install.sh | bash -s -- project --only plan,design,build --with mybiz
 ```
 
 > **Prerequisites:** `git` and `python 3.9+` (for deterministic zero-dependency validator scripts). All 6 core plugins are **Zero-MCP** out of the box, with optional BYOK `mcp_config.optional.json` templates in every repo.
