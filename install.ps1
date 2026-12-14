@@ -19,6 +19,7 @@ $ErrorActionPreference = "Stop"
 $OrgUrl = "https://github.com/mydev-studio"
 
 $AllStages = @(
+    @{ Key = "core";   Name = "mydev-core";   Url = "$OrgUrl/mydev-core.git";   Label = "Master Router: Auto-detects SDLC stage (01..06) & routes to the right plugin" },
     @{ Key = "plan";   Name = "mydev-plan";   Url = "$OrgUrl/mydev-plan.git";   Label = "Stage 1: Discovery, Grill-Me, MVP Scope, Spec/Delta & Vertical Slices" },
     @{ Key = "design"; Name = "mydev-design"; Url = "$OrgUrl/mydev-design.git"; Label = "Stage 2: Pragmatic Arch, Schema, Contracts, Anti-Slop UI & TASKS.md" },
     @{ Key = "build";  Name = "mydev-build";  Url = "$OrgUrl/mydev-build.git";  Label = "Stage 3: Subagent Build, TDD, Anti-Bloat, Clean Comments & Dual-Axis Review" },
@@ -88,15 +89,15 @@ if ($choice -eq "project") {
 $selectedInput = $Only
 if (-not $selectedInput -and -not $NonInteractive) {
     Write-Host "`nPilih plugin MyDev Studio yang ingin dipasang:`n" -ForegroundColor Yellow
-    Write-Host "  [1] Semua 6 Plugin (Rekomendasi — Full 6-Stage SDLC)" -ForegroundColor White
+    Write-Host "  [1] Semua 7 Plugin (Rekomendasi — Master Router + Full 6-Stage SDLC)" -ForegroundColor White
     foreach ($s in $AllStages) {
         Write-Host ("      - {0,-13} ({1})" -f $s.Name, $s.Label) -ForegroundColor Gray
     }
-    Write-Host "`n  [2] Pilih sebagian tahap (contoh: plan,design,build)`n" -ForegroundColor White
+    Write-Host "`n  [2] Pilih sebagian tahap (contoh: core,plan,design,build)`n" -ForegroundColor White
 
     $pkgChoice = Read-Host "Masukkan pilihan [1 atau 2] (Default: 1)"
     if ($pkgChoice -eq "2") {
-        $selectedInput = Read-Host "Masukkan tahap dipisah koma [plan,design,build,test,deploy,ops]"
+        $selectedInput = Read-Host "Masukkan tahap dipisah koma [core,plan,design,build,test,deploy,ops]"
     }
 }
 
@@ -109,7 +110,7 @@ if (-not $selectedInput -or $selectedInput.Trim().ToLower() -eq "all") {
         $norm = $tok -replace "^mydev-", ""
         $match = $AllStages | Where-Object { $_.Key -eq $norm }
         if (-not $match) {
-            Write-Host "Error: Tahap tidak dikenal '$tok'. Pilihan valid: plan, design, build, test, deploy, ops." -ForegroundColor Red
+            Write-Host "Error: Tahap tidak dikenal '$tok'. Pilihan valid: core, plan, design, build, test, deploy, ops." -ForegroundColor Red
             exit 1
         }
         if (-not ($selectedPlugins | Where-Object { $_.Name -eq $match.Name })) {

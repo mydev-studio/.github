@@ -1,7 +1,8 @@
 # MyDev Studio — Organization Profile & Combined Installer (`.github`)
 
-This repository hosts the GitHub organization profile for **[MyDev Studio](https://github.com/mydev-studio)** (`profile/README.md`) and the universal combined installers (`install.ps1` and `install.sh`) for all 6 modular solo-developer plugins:
+This repository hosts the GitHub organization profile for **[MyDev Studio](https://github.com/mydev-studio)** (`profile/README.md`) and the universal combined installers (`install.ps1` and `install.sh`) for the Master Router + all 6 modular solo-developer plugins (+ optional companions `mybiz-research` & `figcraft-studio`):
 
+0. [`mydev-core`](https://github.com/mydev-studio/mydev-core) *(Master SDLC Router & Meta-Orchestrator)*
 1. [`mydev-plan`](https://github.com/mydev-studio/mydev-plan)
 2. [`mydev-design`](https://github.com/mydev-studio/mydev-design)
 3. [`mydev-build`](https://github.com/mydev-studio/mydev-build)

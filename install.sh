@@ -9,7 +9,7 @@
 set -e
 
 ORG_URL="https://github.com/mydev-studio"
-ALL_KEYS=(plan design build test deploy ops)
+ALL_KEYS=(core plan design build test deploy ops)
 ALL_COMPANIONS=(mybiz figcraft)
 
 CYAN='\033[0;36m'
@@ -21,7 +21,7 @@ NC='\033[0m'
 
 plugin_name_for() {
     case "$1" in
-        plan|design|build|test|deploy|ops) echo "mydev-$1" ;;
+        core|plan|design|build|test|deploy|ops) echo "mydev-$1" ;;
         mybiz)    echo "mybiz-research" ;;
         figcraft) echo "figcraft-studio" ;;
         *)        echo "" ;;
@@ -30,7 +30,7 @@ plugin_name_for() {
 
 plugin_url_for() {
     case "$1" in
-        plan|design|build|test|deploy|ops) echo "${ORG_URL}/mydev-$1.git" ;;
+        core|plan|design|build|test|deploy|ops) echo "${ORG_URL}/mydev-$1.git" ;;
         mybiz)    echo "https://github.com/mybiz-studio/mybiz-research.git" ;;
         figcraft) echo "https://github.com/donihadimas/figcraft-studio.git" ;;
         *)        echo "" ;;
@@ -39,6 +39,7 @@ plugin_url_for() {
 
 plugin_label_for() {
     case "$1" in
+        core)     echo "Master Router: Auto-detects SDLC stage (01..06) & routes to the right plugin" ;;
         plan)     echo "Stage 1: Discovery, Grill-Me, MVP Scope, Spec/Delta & Vertical Slices" ;;
         design)   echo "Stage 2: Pragmatic Arch, Schema, Contracts, Anti-Slop UI & TASKS.md" ;;
         build)    echo "Stage 3: Subagent Build, TDD, Anti-Bloat, Clean Comments & Dual-Axis Review" ;;
@@ -53,9 +54,9 @@ plugin_label_for() {
 
 usage() {
     echo "MyDev Studio — Combined Universal Installer"
-    echo "Usage: $0 [global|project] [--only plan,design,build] [--with mybiz,figcraft|all] [--non-interactive|-y]"
+    echo "Usage: $0 [global|project] [--only core,plan,design] [--with mybiz,figcraft|all] [--non-interactive|-y]"
     echo ""
-    echo "Valid stages for --only     : plan, design, build, test, deploy, ops (or 'all' / 'none')"
+    echo "Valid stages for --only     : core, plan, design, build, test, deploy, ops (or 'all' / 'none')"
     echo "Optional companions (--with): mybiz (mybiz-research), figcraft (figcraft-studio), all"
 }
 
@@ -149,14 +150,14 @@ echo -e "${CYAN}Target :${NC} $BASE_DIR"
 # 2. Resolve Core MyDev Studio Plugins
 if [ -z "$ONLY" ] && [ "$NON_INTERACTIVE" = false ] && [ -r /dev/tty ]; then
     echo -e "\n${YELLOW}Pilih plugin MyDev Studio yang ingin dipasang:\n${NC}"
-    echo -e "  [1] Semua 6 Plugin (Rekomendasi — Full 6-Stage SDLC)"
+    echo -e "  [1] Semua 7 Plugin (Rekomendasi — Master Router + Full 6-Stage SDLC)"
     for k in "${ALL_KEYS[@]}"; do
         printf "${GRAY}      - mydev-%-7s (%s)${NC}\n" "$k" "$(plugin_label_for "$k")"
     done
-    echo -e "\n  [2] Pilih sebagian tahap (contoh: plan,design,build)\n"
+    echo -e "\n  [2] Pilih sebagian tahap (contoh: core,plan,design,build)\n"
     if read -r -p "Masukkan pilihan [1 atau 2] (Default: 1): " PKG_CHOICE </dev/tty; then
         if [ "$PKG_CHOICE" = "2" ]; then
-            read -r -p "Masukkan tahap dipisah koma [plan,design,build,test,deploy,ops]: " ONLY </dev/tty || true
+            read -r -p "Masukkan tahap dipisah koma [core,plan,design,build,test,deploy,ops]: " ONLY </dev/tty || true
         fi
     fi
 fi
@@ -172,9 +173,9 @@ elif [ "$ONLY_LOWER" != "none" ]; then
         tok="${tok#mydev-}"
         [ -z "$tok" ] && continue
         case "$tok" in
-            plan|design|build|test|deploy|ops) ;;
+            core|plan|design|build|test|deploy|ops) ;;
             *)
-                echo -e "${RED}Error: Tahap tidak dikenal '$raw'. Pilihan valid: plan, design, build, test, deploy, ops.${NC}"
+                echo -e "${RED}Error: Tahap tidak dikenal '$raw'. Pilihan valid: core, plan, design, build, test, deploy, ops.${NC}"
                 exit 1
                 ;;
         esac

@@ -65,10 +65,11 @@ curl -fsSL https://raw.githubusercontent.com/mydev-studio/.github/main/install.s
 
 ---
 
-## The 6 Modular Plugins
+## The 7 Modular Plugins (Master Router + 6 SDLC Stages)
 
 | Stage | Plugin | Output Path | Core Capabilities | Skills / Agents |
 | :---: | :--- | :--- | :--- | :---: |
+| **0** | **[`mydev-core`](https://github.com/mydev-studio/mydev-core)** | *(Router)* | **Master SDLC Meta-Orchestrator:** scans `docs/01-plan/`..`docs/06-ops/` & installed plugins via `detect_stage.py`, displays SDLC board, and routes cleanly to the right plugin | 1 / 0 |
 | **1** | **[`mydev-plan`](https://github.com/mydev-studio/mydev-plan)** | `docs/01-plan/<slug>/` | Socratic `grill-me`, Ruthless MVP Scoping, Lean PRD, Greenfield Spec / Brownfield **Delta Spec**, Vertical Slices (`SLICES.md`), Risks & Quality Gate | 8 / 3 |
 | **2** | **[`mydev-design`](https://github.com/mydev-studio/mydev-design)** | `docs/02-design/<slug>/` | Pragmatic Monolith, `ADR-Lite`, `Threat Model Lite`, Schema ERD, API Contracts, Anti-AI-Slop Design System, Wireframe→Hi-Fi (FigCraft/Stitch Hybrid Bridge), Maker–Checker Audit, & Atomic `TASKS.md` | 8 / 4 |
 | **3** | **[`mydev-build`](https://github.com/mydev-studio/mydev-build)** | `docs/03-build/<slug>/` | Subagent-Driven Build from `TASKS.md`, Strict TDD, 7-Rung Anti-Bloat, Karpathy Surgical Deep Modules, Clean Comments (*Why, Never What*), Context7 Live Docs, Systematic Debugging, Iron Law Verification, Code Simplifier, & Dual-Axis Review | 14 / 4 |
