@@ -1,5 +1,5 @@
-﻿# ==============================================================================
-#  MyDev Studio — Combined Universal Installer (Windows PowerShell)
+# ==============================================================================
+#  MyDev Studio - Combined Universal Installer (Windows PowerShell)
 #  Organization: MyDev Studio (https://github.com/mydev-studio)
 #  Installs / updates mydev-core + all 6 solo-developer plugins (+ optional
 #  companions: mybiz-research & figcraft-studio) in one command.
@@ -34,7 +34,7 @@
     )
 
     if ($Help) {
-        Write-Host "MyDev Studio — Combined Universal Installer (Windows PowerShell)" -ForegroundColor Cyan
+        Write-Host "MyDev Studio - Combined Universal Installer (Windows PowerShell)" -ForegroundColor Cyan
         Write-Host "Usage:"
         Write-Host "  irm https://raw.githubusercontent.com/mydev-studio/.github/main/install.ps1 | iex"
         Write-Host "  .\install.ps1 [-Scope global|project] [-Only core,plan,design] [-With mybiz,figcraft|all] [-NonInteractive]"
@@ -45,7 +45,7 @@
 
     try { Clear-Host } catch {}
     Write-Host "============================================================" -ForegroundColor Cyan
-    Write-Host "         MyDev Studio — Combined Plugin Installer           " -ForegroundColor Cyan
+    Write-Host "         MyDev Studio - Combined Plugin Installer           " -ForegroundColor Cyan
     Write-Host "          Master Router + 6-Stage Solo Dev Suite            " -ForegroundColor Cyan
     Write-Host "============================================================" -ForegroundColor Cyan
     Write-Host "Antigravity & Claude Code compatible | Zero-MCP Core.`n" -ForegroundColor Gray
@@ -89,7 +89,7 @@
     $selectedInput = $Only
     if (-not $selectedInput -and -not $NonInteractive) {
         Write-Host "`nPilih plugin MyDev Studio yang ingin dipasang:`n" -ForegroundColor Yellow
-        Write-Host "  [1] Semua 7 Plugin (Rekomendasi — Master Router + Full 6-Stage SDLC)" -ForegroundColor White
+        Write-Host "  [1] Semua 7 Plugin (Rekomendasi - Master Router + Full 6-Stage SDLC)" -ForegroundColor White
         foreach ($s in $AllStages) {
             Write-Host ("      - {0,-13} ({1})" -f $s.Name, $s.Label) -ForegroundColor Gray
         }
@@ -123,9 +123,9 @@
     $companionInput = $With
     if (-not $companionInput -and -not $NonInteractive) {
         Write-Host "`n[Opsional] Pasang Companion Plugins? (Tekan Enter untuk lewati)`n" -ForegroundColor Yellow
-        Write-Host "  [0] Tidak usah / Lewati (Default — hanya MyDev Studio)" -ForegroundColor White
-        Write-Host "  [1] mybiz-research   — Pre-Stage 1: Riset pasar, jurnal ilmiah, kompetitor & Mom Test" -ForegroundColor White
-        Write-Host "  [2] figcraft-studio  — Stage 2 UI Boost: FigCraft MCP Canvas, ui-ux-pro-max & 100-pt Audit" -ForegroundColor White
+        Write-Host "  [0] Tidak usah / Lewati (Default - hanya MyDev Studio)" -ForegroundColor White
+        Write-Host "  [1] mybiz-research   - Pre-Stage 1: Riset pasar, jurnal ilmiah, kompetitor & Mom Test" -ForegroundColor White
+        Write-Host "  [2] figcraft-studio  - Stage 2 UI Boost: FigCraft MCP Canvas, ui-ux-pro-max & 100-pt Audit" -ForegroundColor White
         Write-Host "  [3] Keduanya (mybiz-research + figcraft-studio)`n" -ForegroundColor White
 
         $compChoice = Read-Host "Masukkan pilihan [0, 1, 2, atau 3] (Default: 0)"
